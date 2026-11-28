@@ -1,289 +1,759 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <base target="_top">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="images/favico.png" type="image/png">
-  <style>
-    body { 
-      font-family: Arial, sans-serif; 
-      background: url('images/school_images_front.jpg') no-repeat center center fixed; 
-      background-size: cover; 
-      color: #000; 
-      padding: 20px; 
-      display: flex; 
-      flex-direction: column; 
-      align-items: center; 
-      min-height: 100vh;
-      box-sizing: border-box;
-      position: relative;
-    }
-    
-    body::before {
-      content: "";
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: inherit;
-      filter: blur(6px);
-      z-index: -1;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examination Results - Good Shepherd Higher Secondary School</title>
+    <link rel="icon" type="images/png" href="images/favico.png">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* CSS styling for the Automated Hero Banner Slideshow */
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 450px;
+            overflow: hidden;
+            background-color: #000;
+        }
+        .slides-wrapper {
+            display: flex;
+            width: 300%;
+            height: 100%;
+            animation: schoolSlideshow 15s infinite ease-in-out;
+        }
+        .slide-img {
+            width: 33.333%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        @keyframes schoolSlideshow {
+            0%, 28% { transform: translateX(0%); }
+            33%, 61% { transform: translateX(-33.333%); }
+            66%, 94% { transform: translateX(-66.666%); }
+            100% { transform: translateX(0%); }
+        }
+        .slider-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.45);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #ffffff;
+            padding: 20px;
+            box-sizing: border-box;
+            z-index: 5;
+        }
+        .animate-school-name {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 0;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+            animation: textFadeTracking 2.5s ease-out infinite alternate;
+        }
+        @keyframes textFadeTracking {
+            0% { letter-spacing: 1px; opacity: 0.8; transform: scale(0.98); }
+            100% { letter-spacing: 4px; opacity: 1; transform: scale(1.02); }
+        }
 
-    .portal-box { 
-      background: rgba(255, 255, 255, 0.95); 
-      padding: 18px; 
-      border: 14px solid #1e448a; 
-      border-radius: 0px; 
-      box-shadow: 0 4px 20px rgba(0,0,0,0.3); 
-      width: 100%; 
-      max-width: 780px; 
-      margin-bottom: 10px; 
-      box-sizing: border-box; 
-      position: relative; 
-    }
-    
-    .inner-border { 
-      border: 4px solid #f1be24; 
-      padding: 25px; 
-      background: #fff; 
-      position: relative; 
-      z-index: 1; 
-      min-height: auto; 
-    }
-    
-    .school-header { text-align: center; margin-bottom: 12px; position: relative; min-height: 100px; padding-left: 110px; padding-right: 10px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; }
-    .school-logo { position: absolute; left: 5px; top: 50%; transform: translateY(-50%); width: 95px; height: 95px; object-fit: contain; }
-    
-    .school-meta { font-size: 10px; color: #333; font-weight: bold; margin-bottom: 5px; display: flex; justify-content: space-between; width: 100%; letter-spacing: 0.2px; }
-    .school-title { font-size: 24px; font-weight: 900; color: #1e448a; margin: 2px 0; letter-spacing: 0.5px; text-align: center; font-family: 'Arial Black', Gadget, sans-serif; }
-    .school-address { font-size: 12px; color: #d92626; font-weight: bold; margin: 3px 0; text-align: center; word-spacing: 1px; }
-    
-    .badge-banner-container { display: flex; justify-content: center; align-items: center; position: relative; width: 100%; margin: 15px 0; }
-    .badge-banner { background-color: #d92626; color: white; padding: 8px 30px; font-size: 14px; font-weight: bold; display: inline-block; text-transform: uppercase; letter-spacing: 0.8px; z-index: 5; }
-    
-    #slNoDisplay { position: absolute; right: 10px; font-weight: bold; font-size: 16px; color: #1e448a; letter-spacing: 0.5px; z-index: 5; }
+        /* Centered Bottom-Middle Footer Styling Block */
+        .site-footer {
+            background-color: #222222;
+            color: #bbbbbb;
+            padding: 30px 0;
+            font-size: 14px;
+            text-align: center;
+            border-top: 3px solid #2e7d32;
+            margin-top: 40px;
+            width: 100%;
+        }
+        .site-footer .container { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+        .site-footer p { margin: 5px 0; }
 
-    .search-container { background-color: #f8fafc; border: 1px solid #cbd5e0; padding: 15px; margin: 15px 0; position: relative; z-index: 10; width: 100%; box-sizing: border-box; }
-    .form-row { display: flex; gap: 12px; align-items: center; justify-content: center; flex-wrap: wrap; }
-    input, select { padding: 8px 12px; border: 1px solid #a0aec0; font-size: 14px; width: 190px; }
-    
-    .btn-search { background: #1e448a; color: white; border: none; padding: 8px 18px; font-size: 14px; font-weight: bold; cursor: pointer; }
-    .btn-search:hover { background: #122b59; }
-    
-    .btn-exit { background: #d92626; color: white; border: none; padding: 8px 18px; font-size: 14px; font-weight: bold; cursor: pointer; }
-    .btn-exit:hover { background: #a81c1c; }
+        @media (max-width: 768px) {
+            .slider-container { height: 250px; }
+            .animate-school-name { font-size: 1.5rem; }
+        }
 
-    .btn-print { background: #4a5568; color: white; border: none; padding: 8px 18px; font-size: 14px; font-weight: bold; cursor: pointer; margin-top: 10px; }
-    
-    #messageBox { margin-top: 15px; font-weight: bold; text-align: center; }
-    .error-msg { color: #b71c1c; background: #ffebee; border: 1px solid #ffcdd2; padding: 12px; font-size: 14px; text-align: left; }
-    
-    .marksheet-render-area { position: relative; width: 100%; margin-top: 15px; }
-    
-    .watermark-bg { position: absolute; top: 42% !important; left: 50%; transform: translate(-50%, -50%); width: 380px; height: 380px; background-image: url('https://i.postimg.cc/x8kfHjTz/School-Logo-new.jpg') !important; background-size: contain !important; background-repeat: no-repeat !important; background-position: center !important; opacity: 0.12 !important; z-index: 0; pointer-events: none; display: none; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; filter: blur(1px); }
-    
-    .text-watermark { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' transform='rotate(-40 70 70)' fill='%23000' opacity='0.08' font-family='Arial' font-weight='900' font-size='20'>GSHSSC</text></svg>"); background-repeat: repeat; z-index: 0; pointer-events: none; display: none; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+        /* =======================================================
+           Professional Static Notice & Result Component Card Box 
+           ======================================================= */
+        .modern-notice-card {
+            width: 95%;
+            max-width: 850px;
+            margin: 40px auto;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border: 1px solid #eef2f5;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+        }
+        .modern-notice-card:hover {
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+            transform: translateY(-2px);
+        }
+        .notice-card-header {
+            background: linear-gradient(135deg, #31aab7, #248c98);
+            padding: 18px 24px;
+            color: #ffffff;
+        }
+        .header-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: 0.5px;
+        }
+        .notice-list-wrapper {
+            padding: 15px 24px;
+            background: #fafbfc;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            flex-grow: 1;
+        }
+        .modern-notice-item {
+            background: #ffffff;
+            padding: 16px 20px;
+            border-radius: 8px;
+            border-left: 4px solid #31aab7;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .modern-notice-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+        }
+        .notice-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+        .notice-date {
+            font-size: 0.85rem;
+            color: #8898aa;
+            font-weight: 600;
+        }
+        .badge-new {
+            background: #ffe2e2;
+            color: #ff4d4d;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 20px;
+            letter-spacing: 0.5px;
+        }
+        .badge-urgent {
+            background: #fff3cd;
+            color: #856404;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 20px;
+            letter-spacing: 0.5px;
+        }
+        .notice-body {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .notice-text {
+            font-size: 1.05rem;
+            color: #32325d;
+            font-weight: 600;
+            margin: 0;
+            line-height: 1.4;
+            text-align: left;
+        }
+        .notice-desc {
+            font-size: 0.9rem;
+            color: #6b7c93;
+            margin: 0 0 10px 0;
+        }
+        .notice-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 6px;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: all 0.2s;
+            width: fit-content;
+        }
+        /* Button & Header Color Variants for Sections */
+        .btn-dl { background: #e8f7f9; color: #248c98; }
+        .btn-dl:hover { background: #31aab7; color: #ffffff; }
+        
+        .header-upper { background: linear-gradient(135deg, #4a90e2, #357abd); }
+        .item-upper { border-left-color: #4a90e2; }
+        .btn-upper { background: #e6f0ff; color: #357abd; }
+        .btn-upper:hover { background: #4a90e2; color: #ffffff; }
 
-    .marksheet-content-wrapper { position: relative; z-index: 2; width: 100%; background: transparent; }
-    .divider-line { height: 1px; background-color: #cbd5e1; margin: 15px 0; }
+        .header-higher { background: linear-gradient(135deg, #f5a623, #d48e1b); }
+        .item-higher { border-left-color: #f5a623; }
+        .btn-higher { background: #fff6e5; color: #d48e1b; }
+        .btn-higher:hover { background: #f5a623; color: #ffffff; }
 
-    .student-info-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 15px 0; text-align: left; font-size: 14px; font-weight: bold; }
-    .info-line { display: flex; align-items: center; }
-    .info-label { width: 160px; color: #000; letter-spacing: 0.5px; text-transform: uppercase; }
-    .info-value { color: #1e448a; font-size: 15px; font-weight: bold; text-transform: uppercase; }
+        .header-sslc { background: linear-gradient(135deg, #e53935, #c62828); }
+        .item-sslc { border-left-color: #e53935; }
+        .btn-sslc { background: #ffebee; color: #c62828; }
+        .btn-sslc:hover { background: #e53935; color: #ffffff; }
 
-    .appeared-text { font-size: 11px; font-weight: bold; text-align: left; margin: 20px 0 12px 0; text-transform: uppercase; color: #000; letter-spacing: 0.3px; }
-    
-    .marksheet-table { width: 100%; border-collapse: collapse; margin-top: 5px; background: transparent; }
-    .marksheet-table th, .marksheet-table td { border: 1px solid #000; padding: 8px 12px; font-size: 13px; color: #000; background: transparent; }
-    .marksheet-table th { text-align: left; font-weight: bold; text-transform: uppercase; font-size: 12px; }
-    .text-center { text-align: center; }
-    
-    .summary-grid-table { width: 100%; border-collapse: collapse; margin-top: 15px; table-layout: fixed; }
-    .summary-grid-table td { border: 1px solid #000; padding: 10px 8px; font-size: 12px; font-weight: bold; color: #000; word-wrap: break-word; }
-    
-    .sig-container { display: flex; justify-content: space-between; margin-top: 75px; padding: 0 5px; font-size: 12px; font-weight: bold; color: #000; align-items: flex-end; }
-    .sig-box { width: 250px; text-align: center; }
+        .header-hsslc { background: linear-gradient(135deg, #8e44ad, #732d91); }
+        .item-hsslc { border-left-color: #8e44ad; }
+        .btn-hsslc { background: #f4e8f9; color: #732d91; }
+        .btn-hsslc:hover { background: #8e44ad; color: #ffffff; }
 
-    .print-footer-area { margin-top: 35px; padding-top: 15px; border-top: 1px dashed #a0aec0; }
-    .disclaimer { font-style: italic; font-size: 11px; line-height: 1.5; color: #4a5568; text-align: justify; margin-bottom: 8px; }
-    .copyright { font-weight: bold; font-size: 11px; color: #2d3748; text-align: center; }
-    
-    .external-copyright { text-align: center; color: #fff; font-weight: bold; font-size: 12px; text-shadow: 1px 1px 2px rgba(0,0,0,0.8); margin-top: 5px; z-index: 10; }
+        /* Professional Grid Layout for Portals */
+        .portals-dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .portals-dashboard .modern-notice-card {
+            width: 100%;
+            margin: 0; /* Override auto margins inside grid */
+        }
 
-    @media print {
-      body { background: #fff !important; padding: 0; }
-      body::before { display: none; }
-      .portal-box { border: 14px solid #1e448a !important; box-shadow: none; max-width: 100%; width: 100%; padding: 18px; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-      .inner-border { border: 4px solid #f1be24 !important; padding: 30px; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-      .search-container, .btn-print, .external-copyright { display: none !important; }
-      .badge-banner { background-color: #d92626 !important; color: #fff !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-      .watermark-bg { display: block !important; opacity: 0.12 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; filter: blur(1px) !important; }
-      .text-watermark { display: block !important; }
-      #slNoDisplay { display: block !important; }
-    }
-  </style>
+        /* Searchable Rank Holders Section Custom Styles */
+        .search-container {
+            padding: 20px 24px;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .search-input {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .search-input:focus {
+            border-color: #2e7d32;
+            box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.1);
+        }
+        .rank-table-wrapper {
+            overflow-x: auto;
+            border-radius: 8px;
+            border: 1px solid #edf2f7;
+        }
+        .rank-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+        .rank-table th, .rank-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #edf2f7;
+        }
+        .rank-table th {
+            background-color: #f7fafc;
+            color: #4a5568;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+        .rank-table tr:hover {
+            background-color: #f8fafc;
+        }
+        .no-results {
+            text-align: center;
+            padding: 30px;
+            color: #718096;
+            display: none;
+            font-weight: 500;
+        }
+    </style>
 </head>
 <body>
 
-  <div class="portal-box">
-    <div class="inner-border">
-      <div class="text-watermark" id="textWatermark"></div>
-
-      <div class="school-header">
-        <img src="https://i.postimg.cc/x8kfHjTz/School-Logo-new.jpg" class="school-logo" alt="School Logo">
-        <div class="school-meta">
-          <span>AFFILIATION NO : 10710</span>
-          <span>Good Shepherd Higher Secondary School - 1480 ( AFFILIATED - 01 )</span>
-        </div>
-        <div class="school-title">GOOD SHEPHERD HIGHER SECONDARY SCHOOL</div>
-        <div class="school-address">Chapahati, Nogorpara South West Garo Hills Meghalaya - 794106</div>
-      </div>
-      
-      <div class="badge-banner-container">
-        <div class="badge-banner" id="examTitleBadge">Pre - Board Examination - 2026</div>
-        <div id="slNoDisplay"></div> 
-      </div>
-      
-      <div class="search-container">
-        <div class="form-row">
-          <input type="text" id="rollNo" placeholder="Enter Roll No">
-          
-          <select id="className">
-            <option value="">Select Class</option>
-            <option value="X">Class X (Pre-Board)</option>
-          </select>
-          
-          <button class="btn-search" onclick="searchResult()">Search Record</button>
-          <button class="btn-exit" onclick="exitPortal()">Exit</button>
-        </div>
-        <center><button class="btn-print" onclick="window.print()">Print Marksheet</button></center>
-      </div>
-      
-      <div id="messageBox"></div>
-      
-      <div class="marksheet-render-area">
-        <div class="watermark-bg" id="marksheetWatermark"></div>
-        <div id="resultDisplay" class="marksheet-content-wrapper"></div>
-      </div>
-
+    <!-- Motto Top Ribbon Banner -->
+    <div class="header">
+        <div class="container flex-header"><b>Our School Motto:</b> <marquee class="motto-marquee">"To Learn, To Lead"</marquee></div>
     </div>
-  </div>
 
-  <div class="external-copyright">
-    © 2026 Good Shepherd Higher Secondary School. All Rights Reserved. Developed by Sangmawebdeveloper (swd.linkpc.net)
-  </div>
+    <!-- Complete Unified Site Navigation Header Block Menu -->
+    <div class="nav-wrapper">
+        <div class="container nav-container">
+            <img src="images/logo.png" alt="School Logo" class="logo">
+            <button class="menu-toggle" id="mobile-menu">☰</button>
+            <nav id="nav-menu">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="admission.html">Admission</a>
+                <a href="admissionrecords.html">Adm. R</a>
+                <a href="events.html">Events</a>
+                <a href="faculty.html">Faculty</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="result.html" class="active">Result</a>
+                <a href="registration.html">Registration</a>
+                <a href="udiseentry.html">Udise</a>
+                <a href="notice.html">Notice</a>
+                <a href="contact.html">Contact</a>
+                <a href="blog.html">Blog</a>
+            </nav>
+        </div>
+    </div>
 
-  <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycby4FFhG1Z-qOSi7EncpISxQ8zdsDEsEq__s1yNCXTahZPO5yZMeHV2eqWtFVGakeZJ_/exec"; 
+   <!-- Universal Image Slideshow Hero Block -->
+    <div class="slider-container">
+        <div class="slides-wrapper">
+            <img src="images/11.jpg" alt="School Campus View" class="slide-img">
+            <img src="images/22.jpg" alt="School Campus View" class="slide-img">
+            <img src="images/33.jpg" alt="School Campus View" class="slide-img">
+            <img src="images/44.jpg" alt="School Campus View" class="slide-img">
+            <img src="images/55.jpg" alt="School Campus View" class="slide-img">
+            <img src="images/66.jpg" alt="School Campus View" class="slide-img">
+            <img src="images/77.jpg" alt="School Campus View" class="slide-img">
+            <img src="images/88.jpg" alt="School Campus View" class="slide-img">
+            <img src="images/99.jpg" alt="School Campus View" class="slide-img">
+            <img src="images/100.jpg" alt="School Campus View" class="slide-img">
+        </div>
+        <div class="slider-overlay">
+            <h1 class="animate-school-name">RESULT PORTAL</h1>
+            <p style="font-size: 1.2rem; margin-top: 10px; font-weight: 300; text-shadow: 1px 1px 4px rgba(0,0,0,0.6);">"YOUR RESULT IS YOUR HARD WORK"</p>
+        </div>
+    </div>
 
-    function exitPortal() {
-      window.location.href = "result.html";
-    }
+    <!-- ==========================================
+         SEARCHABLE RANK HOLDERS PANEL (Full Width)
+         ========================================== -->
+    <div class="modern-notice-card" style="max-width: 1160px;">
+        <div class="notice-card-header" style="background: linear-gradient(135deg, #2e7d32, #1b5e20);">
+            <div class="header-title"><span class="header-icon">🏆</span> Half Yearly Examination – 2026 Rank Holders</div>
+        </div>
+        <div class="search-container">
+            <input type="text" id="rankSearchInput" class="search-input" list="rankOptions" placeholder="🔍 Search by Class (e.g. Class X) or Rank (1st, 2nd, 3rd) from dropdown..." autocomplete="off">
+            <datalist id="rankOptions">
+                <option value="1st Rank">
+                <option value="2nd Rank">
+                <option value="3rd Rank">
+                <option value="Class X">
+                <option value="Class IX">
+                <option value="Class VIII">
+                <option value="Class VII">
+                <option value="Class V A">
+                <option value="Class V B">
+                <option value="Class IV A">
+                <option value="Class IV B">
+                <option value="Class III A">
+                <option value="Class III B">
+                <option value="Class II A">
+                <option value="Class II B">
+                <option value="Class I A">
+                <option value="Class I B">
+                <option value="Class UKG A">
+                <option value="Class UKG B">
+                <option value="Class LKG A">
+                <option value="Class LKG B">
+                <option value="Class Nursery A">
+                <option value="Class Nursery B">
+            </datalist>
 
-    function searchResult() {
-      var rollNo = document.getElementById("rollNo").value;
-      var className = document.getElementById("className").value;
-      var msgBox = document.getElementById("messageBox");
-      var resDisplay = document.getElementById("resultDisplay");
-      var watermark = document.getElementById("marksheetWatermark");
-      var textWatermark = document.getElementById("textWatermark");
-      var slNoDisplay = document.getElementById("slNoDisplay");
+            <div id="rankTableWrapper" class="rank-table-wrapper" style="display: none;">
+                <table class="rank-table">
+                    <thead>
+                        <tr id="rankTableHeaderRow">
+                            <th>Class</th>
+                            <th>1st Rank (Percentage)</th>
+                            <th>2nd Rank (Percentage)</th>
+                            <th>3rd Rank (Percentage)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rankTableBody">
+                        <tr><td><b>Class X</b></td><td>Lithiasa M Sangma (85.3%)</td><td>Krimstone R Sangma (77.2%)</td><td>Salnera D Marak (75.6%)</td></tr>
+                        <tr><td><b>Class IX</b></td><td>Darsani Ch Marak (69.1%)</td><td>Esaia M Marak (67.3%)</td><td>Silan D Sangma (65.3%)</td></tr>
+                        <tr><td><b>Class VIII</b></td><td>Isme Sanchi M Sangma (71.4%)</td><td>Dimedora Ch Marak (69.7%)</td><td>Githalina A Marak (68.8%)</td></tr>
+                        <tr><td><b>Class VII</b></td><td>Elsamary A Sangma (78.9%)</td><td>Manab Modak (77.6%)</td><td>Dreari Hajong (74.3%)</td></tr>
+                        <tr><td><b>Class V A</b></td><td>Cheripesa D Sangma (68%)</td><td>Dean Azariah R Marak (67%)</td><td>—</td></tr>
+                        <tr><td><b>Class V B</b></td><td>Amme Atchesa M Marak (80.9%)</td><td>—</td><td>—</td></tr>
+                        <tr><td><b>Class IV A</b></td><td>Driari Kadimesa A Sangma (82.2%)</td><td>Onkamesa R Marak (67.9%)</td><td>Chugame B Marak (61%)</td></tr>
+                        <tr><td><b>Class IV B</b></td><td>Weano Demiksa Ch Marak (82.6%)</td><td>Nanshi Hajong (80.5%)</td><td>Sanreansa M Marak (78.9%)</td></tr>
+                        <tr><td><b>Class III A</b></td><td>Safiya Islam (80.5%)</td><td>Hasina Hajong (69.1%)</td><td>Siraj D Sangma (66.5%)</td></tr>
+                        <tr><td><b>Class III B</b></td><td>Kameya Hajong (81.9%)</td><td>Diya Hajong (63%)</td><td>—</td></tr>
+                        <tr><td><b>Class II A</b></td><td>Kazi Ehaan (87.8%)</td><td>Holystar M Marak (85.5%)</td><td>Elsina D Marak (80.7%)</td></tr>
+                        <tr><td><b>Class II B</b></td><td>Chuesa A Sangma (93.4%)</td><td>Aniasa A Sangma (82.2%)</td><td>Rya Gamchi M Marak (78.6%)</td></tr>
+                        <tr><td><b>Class I A</b></td><td>Dejakra S Sangma (85.5%)</td><td>Gamesal D Sangma (82.7%)</td><td>Sufiyan Islam (81.6%)</td></tr>
+                        <tr><td><b>Class I B</b></td><td>Hedean N Sangma (91.6%)</td><td>Arpasha Bename A Sangma (84%)</td><td>Minggame Jeansa Marak (83.4)</td></tr>
+                        <tr><td><b>Class UKG A</b></td><td>Chukime B Marak (82.1%)</td><td>Jerriamsa M Marak (82%)</td><td>Ardi Jarlez B Sangma (80.5%)</td></tr>
+                        <tr><td><b>Class UKG B</b></td><td>Dakchakrik M Sangma (81.4%)</td><td>Mandeep Hajong (80.7%)</td><td>Dipsika Hajong (79.7%)</td></tr>
+                        <tr><td><b>Class LKG A</b></td><td>Nandini Biswas (90.1%)</td><td>Ayra Marian Hussain (83.5%)</td><td>Wesha K Sangma (77.1%)</td></tr>
+                        <tr><td><b>Class LKG B</b></td><td>Amora A Sangma (85.6%)</td><td>Kushbo Koch (84.3%)</td><td>Riyan Hajong (84.1%)</td></tr>
+                        <tr><td><b>Class Nursery A</b></td><td>Griksal K Sangma (76.1%)</td><td>Himanshu Hajong (74.3%)</td><td>Aeldora Emmaya N Marak (73.5%)</td></tr>
+                        <tr><td><b>Class Nursery B</b></td><td>Imber M Marak (86%)</td><td>Twinkle Hajong (84.6%)</td><td>Nitoesa B Marak (80.1%)</td></tr>
+                    </tbody>
+                </table>
+                <div id="noResultsMessage" class="no-results">No rank holders found matching your search term. Please try a different query.</div>
+            </div>
+        </div>
+    </div>
 
-      if (!rollNo || !className) {
-        msgBox.innerHTML = "<div class='error-msg'>⚠️ Please enter both Roll Number and Class selection.</div>";
-        return;
-      }
+    <!-- ==========================================
+         PROFESSIONAL SECTION-WISE DASHBOARD GRID 
+         ========================================== -->
+    <div class="portals-dashboard">
 
-      if (API_URL === "PASTE_YOUR_GOOGLE_SCRIPT_WEB_APP_URL_HERE") {
-        msgBox.innerHTML = "<div class='error-msg'>⚠️ API URL is missing. Please add your Google Script Web App URL in the HTML code.</div>";
-        return;
-      }
+        <!-- PORTAL 0: NURSERY INTERVIEW RESULT 2027 -->
+        <div class="modern-notice-card">
+            <div class="notice-card-header">
+                <div class="header-title"><span class="header-icon">👶</span> Nursery Admission 2027</div>
+            </div>
+            <div class="notice-list-wrapper">
+                <div class="modern-notice-item">
+                    <div class="notice-meta"><span class="notice-date">Academic Year 2027</span><span class="badge-new">NEW</span></div>
+                    <div class="notice-body">
+                        <div>
+                            <p class="notice-text">Nursery Interview Result</p>
+                            <p class="notice-desc">Check the Nursery Interview Result for the Academic Year 2027.</p>
+                        </div>
+                        <a href="nurseryadmission2027.html" class="notice-btn btn-dl">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg> Check Result
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-      msgBox.innerHTML = "⏳ Wait Your Result is Scanning";
-      resDisplay.innerHTML = "";
-      watermark.style.display = "none";
-      textWatermark.style.display = "none";
-      slNoDisplay.innerHTML = "";
+        <!-- PORTAL 1: LOWER PRIMARY SECTION -->
+        <div class="modern-notice-card">
+            <div class="notice-card-header">
+                <div class="header-title"><span class="header-icon">✏️</span> Lower Primary</div>
+            </div>
+            <div class="notice-list-wrapper">
+                <div class="modern-notice-item">
+                    <div class="notice-meta"><span class="notice-date">Academic Year 2026</span><span class="badge-new">Active</span></div>
+                    <div class="notice-body">
+                        <div>
+                            <p class="notice-text">Class Nursery to Class V</p>
+                            <p class="notice-desc">Access internal term report cards and grade sheets.</p>
+                        </div>
+                        <a href="https://script.google.com/macros/s/AKfycbzSCx3L_mGG8e60ASCgYBo02-bF8W2EJ43TdsWWcWIvVrC0waYeTEg1ouaVsTIbrp01/exec" class="notice-btn btn-dl">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg> Check Result
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-      fetch(`${API_URL}?rollNo=${encodeURIComponent(rollNo)}&className=${encodeURIComponent(className)}`)
-        .then(res => res.json())
-        .then(response => {
-            msgBox.innerHTML = "";
-            
-            if (response.error) {
-              msgBox.innerHTML = "<div class='error-msg'>" + response.error + "</div>";
-              return;
+        <!-- PORTAL 2: UPPER PRIMARY/SECONDARY SECTION -->
+        <div class="modern-notice-card">
+            <div class="notice-card-header header-upper">
+                <div class="header-title"><span class="header-icon">📚</span> Upper/Secondary </div>
+            </div>
+            <div class="notice-list-wrapper">
+                <div class="modern-notice-item item-upper">
+                    <div class="notice-meta"><span class="notice-date">Academic Year 2026</span><span class="badge-new">Active</span></div>
+                    <div class="notice-body">
+                        <div>
+                            <p class="notice-text">Class VI to Class X</p>
+                            <p class="notice-desc">Academic Report Portal for Middle & High School.</p>
+                        </div>
+                        <a href="https://script.google.com/macros/s/AKfycbx5J9WWLxfcIZUQj6psnoAfoMPnARbG1VeL1UzYadcy7pXnZdBQLCPiC8GzgECNI_-H/exec" class="notice-btn btn-upper">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg> Check Result
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PORTAL 3: HIGHER SECONDARY SECTION -->
+        <div class="modern-notice-card">
+            <div class="notice-card-header header-higher">
+                <div class="header-title"><span class="header-icon">🎓</span> Higher Secondary</div>
+            </div>
+            <div class="notice-list-wrapper">
+                <div class="modern-notice-item item-higher">
+                    <div class="notice-meta"><span class="notice-date">Academic Year 2026</span><span class="badge-new">NEW</span></div>
+                    <div class="notice-body">
+                        <div>
+                            <p class="notice-text">Class XI to Class XII</p>
+                            <p class="notice-desc">Internal grades and promotional exam outcomes.</p>
+                        </div>
+                        <a href="higher.html" class="notice-btn btn-higher">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg> Check Result
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PORTAL 4: SSLC TEST EXAMINATION RESULT -->
+        <div class="modern-notice-card">
+            <div class="notice-card-header header-sslc">
+                <div class="header-title"><span class="header-icon">🏛️</span> Test Examination: SSLC</div>
+            </div>
+            <div class="notice-list-wrapper">
+                <div class="modern-notice-item item-sslc">
+                    <div class="notice-meta"><span class="notice-date">Academic Year 2026</span><span class="badge-urgent">Declare Soon</span></div>
+                    <div class="notice-body">
+                        <div>
+                            <p class="notice-text">SSLC Test Examination Result</p>
+                            <p class="notice-desc">Test Examinations for Class X.</p>
+                        </div>
+                        <!-- Update href with your actual SSLC result link -->
+                        <a href="sslctest.html" class="notice-btn btn-sslc">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> View SSLC Result
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PORTAL 5: HSSLC TEST EXAMINATION RESULT -->
+        <div class="modern-notice-card">
+            <div class="notice-card-header header-hsslc">
+                <div class="header-title"><span class="header-icon">📜</span> Test Examination: HSSLC</div>
+            </div>
+            <div class="notice-list-wrapper">
+                <div class="modern-notice-item item-hsslc">
+                    <div class="notice-meta"><span class="notice-date">Academic Year 2026</span><span class="badge-urgent">Declare soon</span></div>
+                    <div class="notice-body">
+                        <div>
+                            <p class="notice-text">HSSLC Test Examination Result</p>
+                            <p class="notice-desc">Test Examination for Class XII.</p>
+                        </div>
+                        <!-- Update href with your actual HSSLC result link -->
+                        <a href="#" class="notice-btn btn-hsslc">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> View HSSLC Result
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PORTAL 6: PRE-BOARD EXAMINATION RESULT 2026 -->
+        <div class="modern-notice-card">
+            <div class="notice-card-header">
+                <div class="header-title"><span class="header-icon">📝</span> Pre-Board Examination 2026</div>
+            </div>
+            <div class="notice-list-wrapper">
+                <div class="modern-notice-item">
+                    <div class="notice-meta"><span class="notice-date">Academic Year 2026</span><span class="badge-new">NEW</span></div>
+                    <div class="notice-body">
+                        <div>
+                            <p class="notice-text">Pre-Board Examination Result 2026</p>
+                            <p class="notice-desc">Check the Pre-Board Examination Result for the Academic Year 2026.</p>
+                        </div>
+                        <a href="pre_boardresult2026.html" class="notice-btn btn-dl">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> View Pre-Board Result
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div> <!-- End Portals Dashboard Grid -->
+
+    <!-- Centered Brand Footer Block -->
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2026 Good Shepherd Higher Secondary School, Chapahati. All Rights Reserved.</p>
+            <p style="font-size: 12px; color: #888;">Managed by Good Shepherd Church Chapahati | Powered by Sangmawebdeveloper (swd.linkpc.net)</p>
+        </div>
+    </footer>
+
+    <!-- Donation QR Code Box -->
+    <div id="donation-qr-box">
+        <button id="close-donation-box" onclick="closeDonationBox()">&times;</button>
+        <div id="donation-qr-title">Support Good Shepherd</div>
+        
+        <div id="qr-code-placeholder">
+            <img src="https://i.postimg.cc/t42Rp5Mq/ba025f5a-46f7-4f4c-b0fd-fe8be4d93747.jpg" alt="Donation QR Code">
+        </div>
+        
+        <div id="qr-scan-label">Scan to Donate</div>
+    </div>
+
+    <style>
+        /* CSS to make the box float at the bottom right corner */
+        #donation-qr-box {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 220px;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.15);
+            padding: 20px;
+            text-align: center;
+            z-index: 9999; 
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        #donation-qr-box.show {
+            opacity: 1;
+            pointer-events: auto;
+            animation: floatHover 4s ease-in-out infinite; 
+        }
+
+        @keyframes floatHover {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+            100% { transform: translateY(0px); }
+        }
+
+        #close-donation-box {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: transparent;
+            border: none;
+            font-size: 24px;
+            color: #888;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        #close-donation-box:hover {
+            color: #ff0000;
+        }
+
+        #donation-qr-title {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #333;
+            margin-bottom: 12px;
+            margin-top: 5px;
+        }
+
+        #qr-code-placeholder img {
+            width: 100%;
+            max-width: 160px;
+            height: auto;
+            border-radius: 8px;
+            border: 2px solid #f0f0f0;
+        }
+
+        #qr-scan-label {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #666;
+            font-weight: 500;
+        }
+    </style>
+
+    <script src="JavaScript/script.js"></script>
+    
+    <script>
+        function toggleDropdown(contentId, btnElement) {
+            btnElement.classList.toggle('active');
+            var content = document.getElementById(contentId);
+            if (content.style.maxHeight && content.style.maxHeight !== "0px") {
+                content.style.maxHeight = "0px";
+            } else {
+                content.style.maxHeight = content.scrollHeight + "px";
+            }
+        }
+
+        function closeDonationBox() {
+            document.getElementById('donation-qr-box').classList.remove('show');
+        }
+
+        setTimeout(function() {
+            document.getElementById('donation-qr-box').classList.add('show');
+        }, 1500);
+
+        // Smart Dropdown / Search Filter Logic for Rank Holders
+        document.getElementById('rankSearchInput').addEventListener('input', function() {
+            var filter = this.value.trim().toLowerCase();
+            var tableWrapper = document.getElementById('rankTableWrapper');
+            var noResults = document.getElementById('noResultsMessage');
+            var rows = document.querySelectorAll('#rankTableBody tr');
+            var ths = document.querySelectorAll('#rankTableHeaderRow th');
+
+            if (filter === "") {
+                tableWrapper.style.display = 'none';
+                noResults.style.display = 'none';
+                return;
             }
 
-            watermark.style.display = "block";
-            textWatermark.style.display = "block";
-            slNoDisplay.innerHTML = "SL.NO: " + response.slNo;
+            tableWrapper.style.display = 'block';
+            noResults.style.display = 'none';
+            var anyVisible = false;
 
-            var dynamicHeading = "APPEARED IN SSLC SELECTION TEST EXAMINATION AND SUBJECT WISE MARKS OBTAINED ARE AS UNDER :-";
-
-            var html = "<div class='divider-line'></div>" +
-                       "<div class='student-info-grid'>" +
-                       "<div class='info-line'><div class='info-label'>STUDENT'S NAME</div><div class='info-value'>:&nbsp;&nbsp;&nbsp;" + response.name + "</div></div>" +
-                       "<div class='info-line'><div class='info-label'>ROLL NO.</div><div class='info-value'>:&nbsp;&nbsp;&nbsp;" + response.roll + "</div></div>" +
-                       "<div class='info-line'><div class='info-label'>CLASS</div><div class='info-value'>:&nbsp;&nbsp;&nbsp;" + response.class + "</div></div>" +
-                       "<div class='info-line'><div class='info-label'>ACADEMIC YEAR</div><div class='info-value'>:&nbsp;&nbsp;&nbsp;2026</div></div>" +
-                       "</div>";
-
-            html += "<div class='appeared-text'>" + dynamicHeading + "</div>";
-
-            html += "<table class='marksheet-table'>" +
-                    "<tr>" +
-                    "<th style='width: 10%;' class='text-center'>SL.NO</th>" +
-                    "<th style='width: 55%;'>SUBJECT NAME</th>" +
-                    "<th style='width: 17%;' class='text-center'>MAX MARKS</th>" +
-                    "<th style='width: 18%;' class='text-center'>OBTAINED MARKS</th>" +
-                    "</tr>";
-            
-            for (var i = 0; i < response.subjects.length; i++) {
-              var slNo = i + 1;
-              html += "<tr>" +
-                      "<td class='text-center'>" + slNo + "</td>" +
-                      "<td style='font-weight: bold;'>" + response.subjects[i].name + "</td>" +
-                      "<td class='text-center'>" + response.subjects[i].max + "</td>" +
-                      "<td class='text-center' style='font-weight: bold;'> " + response.subjects[i].val + " </td>" +
-                      "</tr>";
+            for (let i = 0; i <= 3; i++) {
+                ths[i].style.display = '';
+                rows.forEach(row => row.cells[i].style.display = '');
             }
 
-            html += "<tr style='font-weight: bold;'>" +
-                    "<td class='text-center'></td>" +
-                    "<td>TOTAL</td>" +
-                    "<td class='text-center'>" + response.maxMarks + "</td>" +
-                    "<td class='text-center'>" + response.total + "</td>" +
-                    "</tr>" +
-                    "</table>";
+            if (filter === '1st' || filter === '1st rank') {
+                ths[2].style.display = 'none'; 
+                ths[3].style.display = 'none'; 
+                rows.forEach(row => {
+                    row.cells[2].style.display = 'none';
+                    row.cells[3].style.display = 'none';
+                    row.style.display = ''; 
+                });
+                anyVisible = true;
+            }
+            else if (filter === '2nd' || filter === '2nd rank') {
+                ths[1].style.display = 'none'; 
+                ths[3].style.display = 'none'; 
+                rows.forEach(row => {
+                    row.cells[1].style.display = 'none';
+                    row.cells[3].style.display = 'none';
+                    row.style.display = ''; 
+                });
+                anyVisible = true;
+            }
+            else if (filter === '3rd' || filter === '3rd rank') {
+                ths[1].style.display = 'none'; 
+                ths[2].style.display = 'none'; 
+                rows.forEach(row => {
+                    row.cells[1].style.display = 'none';
+                    row.cells[2].style.display = 'none';
+                    row.style.display = '';
+                });
+                anyVisible = true;
+            } 
+            else {
+                rows.forEach(function(row) {
+                    var text = row.textContent.toLowerCase();
+                    if (text.includes(filter)) {
+                        row.style.display = '';
+                        anyVisible = true;
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+            }
 
-            html += "<table class='summary-grid-table'>" +
-                    "<tr>" +
-                    "<td style='width: 50%;'>PERCENTAGE</td>" +
-                    "<td style='width: 50%; color: #1e448a; text-align: center;'>" + response.percentage + "%</td>" +
-                    "</tr>" +
-                    "</table>";
-
-            var teacherSigHtml = "<img src='images/betsepa.jpg' style='height: 52px; max-width: 200px; object-fit: contain; display: block; margin: 0 auto 2px auto;'>";
-            var principalSigHtml = "<img src='https://i.postimg.cc/bYTYGMy1/SISTERS-SIGNATURE.png' style='height: 52px; max-width: 200px; object-fit: contain; display: block; margin: 0 auto 2px auto;'>";
-
-            html += "<div class='sig-container'>" +
-                    "<div class='sig-box'>" + teacherSigHtml + "Class Teacher's Signature</div>" +
-                    "<div class='sig-box'>" + principalSigHtml + "Signature Of Principal/H.Mistress</div>" +
-                    "</div>";
-
-            html += "<div class='print-footer-area'>" +
-                    "<div class='disclaimer'>" + response.disclaimer + "</div>" +
-                    "<div class='copyright'>" + response.copyright + "</div>" +
-                    "</div>";
-
-            resDisplay.innerHTML = html;
-        })
-        .catch(error => {
-            msgBox.innerHTML = "<div class='error-msg'>⚠️ Failed to connect to the database. Make sure the API URL is correct.</div>";
-            console.error('Error:', error);
+            if (!anyVisible) {
+                noResults.style.display = 'block';
+                tableWrapper.style.display = 'none'; 
+            }
         });
-    }
-  </script>
+    </script>
 </body>
 </html>
