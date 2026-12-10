@@ -97,7 +97,7 @@
       </div>
       
       <div class="badge-banner-container">
-        <div class="badge-banner" id="examTitleBadge">HALF YEARLY MARK SHEET - 2026</div>
+        <div class="badge-banner" id="examTitleBadge">ANNUAL EXAMINATION MARK SHEET - 2026</div>
         <div id="slNoDisplay"></div>
       </div>
       
@@ -137,7 +137,7 @@
     // =========================================================================
     // PASTE YOUR GOOGLE APPS SCRIPT WEB APP API URL BELOW
     // =========================================================================
-    const API_URL = "https://script.google.com/macros/s/AKfycbwirAn5qZCsqdKQ3dkdJ1bRPlG3rIu1HDebKFilUle9HTYF5eeptYjUdGUHt2WOi6p4Sw/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycbx7Tdz9q9xNB50TKOySu-dgp3vHiDUU4H7qx9J2Wi4k8x2LomFwpGQNYlxhLA2j0ml5Tw/exec";
 
     function searchResult() {
       var rollNo = document.getElementById("rollNo").value;
@@ -180,7 +180,7 @@
           textWatermark.style.display = "block";
           slNoDisplay.innerHTML = "SL.NO: " + response.slNo;
 
-          var dynamicHeading = "APPEARED IN HALF YEARLY EXAMINATION AND SUBJECT WISE MARKS OBTAINED ARE AS UNDER :-";
+          var dynamicHeading = "APPEARED IN ANNUAL EXAMINATION AND SUBJECT WISE MARKS OBTAINED ARE AS UNDER :-";
 
           var html = "<div class='divider-line'></div>" +
                      "<div class='student-info-grid'>" +
